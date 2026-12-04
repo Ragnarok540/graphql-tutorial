@@ -1,0 +1,31 @@
+query AllPosts {
+  listPosts {
+    success
+    errors
+    posts {
+      id
+      title 
+      description
+      created_at
+    }
+  }
+}
+
+-------------------------------------------------
+
+query GetPost($getPostId: ID!) {
+  getPost(id: $getPostId) {
+    post {
+      id
+      title
+      description
+      created_at
+    }
+    success
+    errors
+  }
+}
+
+{
+    "getPostId": "2"
+}
